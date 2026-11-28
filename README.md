@@ -10,6 +10,8 @@ Status:
 
 Based on [jellyfin-3ds](https://github.com/bogocat/jellyfin-3ds) (GPLv3). The video pipeline (FFmpeg demux, MVD hardware H.264 decode, NDSP audio, A/V sync) comes from that project. The Plex sign-in, server picker, API client and UI are new.
 
+Also inspired by [3d-jelly](https://github.com/8-bitStudio/3d-jelly), another Jellyfin client for the 3DS.
+
 ## Requirements
 
 - **New 3DS / New 2DS XL** recommended (hardware H.264 decoder, up to 480p). On consoles without it, video falls back to software decoding, capped at 240p. That path works in Azahar but is untested on a real original 3DS.
@@ -92,6 +94,7 @@ On the Plex server, Settings > Troubleshooting > Logs shows the transcoder's vie
 
 - [x] Test on New 3DS hardware against a real server
 - [ ] Test on original (Old) 3DS hardware (software decoding path, 144p to 240p)
+- [ ] Audio track selection
 - [ ] Music libraries
 - [ ] Bundled CA certificates
 - [ ] CIA build
