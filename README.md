@@ -1,14 +1,18 @@
 # Plex 3DS
 
-A native Plex client for the Nintendo 3DS. Sign in with a plex.tv link code, pick one of your Plex servers, browse your movie and TV libraries, and watch them on the top screen. Your Plex server transcodes each video to 400x240 H.264 + AAC so the 3DS can play it.
+A native Plex client for the Nintendo 3DS. Sign in with a plex.tv link code, pick one of your Plex servers, browse your movie and TV libraries, and watch them on the top screen. Your Plex server transcodes each video to a small H.264 stream (144p to 480p) so the 3DS can play it.
 
-Status: **first version, untested on hardware.** It compiles, but nobody has run it against a real Plex server yet. See "Known unknowns" below.
+Status:
+
+- **Verified on real New 3DS hardware**, using its hardware H.264 decoder. Local and remote streaming both work (tested at 360p, 1000 kbps).
+- **Not yet run on original (Old) 3DS hardware.**
+- **Verified working in the Azahar emulator without the New 3DS video decoder.** When the hardware decoder isn't available, the app falls back to software decoding and still plays, so the Old 3DS path should work, but it hasn't been confirmed on a real console.
 
 Based on [jellyfin-3ds](https://github.com/bogocat/jellyfin-3ds) (GPLv3). The video pipeline (FFmpeg demux, MVD hardware H.264 decode, NDSP audio, A/V sync) comes from that project. The Plex sign-in, server picker, API client and UI are new.
 
 ## Requirements
 
-- **New 3DS / New 2DS XL** for video (it has the hardware H.264 decoder). Original 3DS support is planned, see the roadmap.
+- **New 3DS / New 2DS XL** recommended (hardware H.264 decoder, up to 480p). On consoles without it, video falls back to software decoding, capped at 240p. That path works in Azahar but is untested on a real original 3DS.
 - Custom firmware ([Luma3DS](https://github.com/LumaTeam/Luma3DS)) and the Homebrew Launcher.
 - A Plex Media Server that is allowed to transcode video (on by default).
 
@@ -40,11 +44,11 @@ Based on [jellyfin-3ds](https://github.com/bogocat/jellyfin-3ds) (GPLv3). The vi
 | Player | L / R | Back / forward 30 seconds |
 | Player | ZL / ZR | Back / forward 5 minutes |
 | Player | B or X | Stop |
-| Player | D-pad Down / Up | Hide / show the bottom screen |
+| Player | D-pad Down / Up | Turn the bottom screen (and its backlight) off / on |
 | Servers | Y | Refresh, SELECT signs out |
 | Anywhere | START | Exit |
 
-Settings: video bitrate (300 / 500 / 800 / 1200 kbps), audio bitrate, burned-in subtitles, auto-play next episode, change server, sign out.
+Settings: quality (144p / 240p / 360p / 480p experimental), video bitrate (300 to 2000 kbps), audio bitrate, burned-in subtitles, auto-play next episode, change server, sign out.
 
 ## Building
 
@@ -86,10 +90,8 @@ On the Plex server, Settings > Troubleshooting > Logs shows the transcoder's vie
 
 ## Roadmap
 
-- [ ] Test on a New 3DS against a real server, fix the unknowns above
-- [ ] Original 3DS playback path (software H.264 at ~144p, or another codec Plex can output)
-- [ ] Local server discovery (Plex GDM, UDP 32414) for servers not linked to plex.tv
-- [ ] Plex Home user switching
+- [x] Test on New 3DS hardware against a real server
+- [ ] Test on original (Old) 3DS hardware (software decoding path, 144p to 240p)
 - [ ] Music libraries
 - [ ] Bundled CA certificates
 - [ ] CIA build
